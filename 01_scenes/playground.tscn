@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://boukr8tdxxyqo"]
+[gd_scene load_steps=14 format=3 uid="uid://boukr8tdxxyqo"]
 
 [ext_resource type="Script" uid="uid://ca45ellgk8sdi" path="res://02_scripts/gold_value_label.gd" id="1_w3rix"]
 [ext_resource type="Script" uid="uid://21si2x65wwwu" path="res://02_scripts/ui.gd" id="1_y1leu"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://q05dulyt3fpk" path="res://01_scenes/die_label.tscn" id="5_1i6ce"]
 [ext_resource type="Theme" uid="uid://cqn2pv6oubdo3" path="res://04_assets/dialog_theme.tres" id="6_bhaq4"]
 [ext_resource type="Script" uid="uid://b2imkwmuky3wn" path="res://02_scripts/rolling_dialog.gd" id="7_t20xp"]
+[ext_resource type="Script" uid="uid://0usyfcdmbet7" path="res://02_scripts/game_over_dialog.gd" id="8_t20xp"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_8b35j"]
 
@@ -116,7 +117,9 @@ text = "Gold:"
 
 [node name="GoldValueLabel" type="Label" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
+modulate = Color(0.9, 0.8721, 0.06299999, 1)
 layout_mode = 2
+theme_type_variation = &"HeaderMedium"
 text = "2"
 script = ExtResource("1_w3rix")
 
@@ -131,7 +134,9 @@ text = "Tax on next roll:"
 
 [node name="TaxValue" type="Label" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
+modulate = Color(0.94, 0.31333336, 0, 1)
 layout_mode = 2
+theme_type_variation = &"HeaderLarge"
 text = "2"
 script = ExtResource("3_pxx6o")
 
@@ -279,9 +284,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 text = "Reroll
-shop
-
-1 gold"
+shop"
 
 [node name="Control2" type="Control" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer3"]
 custom_minimum_size = Vector2(64, 0)
@@ -337,9 +340,11 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("6_bhaq4")
+metadata/_edit_lock_ = true
 
 [node name="RollingDialog" type="Control" parent="CanvasLayer/Dialogs"]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(600, 400)
 layout_mode = 1
 anchors_preset = 15
@@ -408,3 +413,89 @@ layout_mode = 2
 [node name="CloseButton" type="Button" parent="CanvasLayer/Dialogs/RollingDialog/PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 text = "OK"
+
+[node name="GameOverDialog" type="Control" parent="CanvasLayer/Dialogs"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("8_t20xp")
+
+[node name="TextureRect" type="Panel" parent="CanvasLayer/Dialogs/GameOverDialog"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_u45t1")
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Dialogs/GameOverDialog"]
+custom_minimum_size = Vector2(600, 400)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -82.0
+offset_top = -15.5
+offset_right = 82.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Dialogs/GameOverDialog/PanelContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Dialogs/GameOverDialog/PanelContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Dialogs/GameOverDialog/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="CanvasLayer/Dialogs/GameOverDialog/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="CanvasLayer/Dialogs/GameOverDialog/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "GAME OVER"
+
+[node name="Control2" type="Control" parent="CanvasLayer/Dialogs/GameOverDialog/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HSeparator" type="HSeparator" parent="CanvasLayer/Dialogs/GameOverDialog/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label2" type="RichTextLabel" parent="CanvasLayer/Dialogs/GameOverDialog/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "You [shake]lost the game[/shake]! Better luck next time!
+
+Thanks for playing my game!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="CanvasLayer/Dialogs/GameOverDialog/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/Dialogs/GameOverDialog/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="RetryButton" type="Button" parent="CanvasLayer/Dialogs/GameOverDialog/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Try again!"
+
+[node name="QuitButton" type="Button" parent="CanvasLayer/Dialogs/GameOverDialog/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Quit Game"

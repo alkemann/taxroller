@@ -5,6 +5,8 @@ extends CanvasLayer
 @onready var shop_button: Button = %ShopButton
 @onready var die_pool: GridContainer = %DiePoolContainer
 @onready var shop_pool: HFlowContainer = %ShopPoolContainer
+@onready var game_over_dialog: Control = %GameOverDialog
+
 
 const DIE_LABEL = preload("uid://q05dulyt3fpk")
 
@@ -16,6 +18,7 @@ func _ready() -> void:
 	StateManager.pool_changed.connect(_render_dice_in_grid)
 	_render_dice_in_shop(StateManager.shop)
 	StateManager.shop_changed.connect(_render_dice_in_shop)
+	StateManager.game_is_over.connect(func(): game_over_dialog.visible = true)
 
 
 func _on_roll_button_pressed() -> void:
