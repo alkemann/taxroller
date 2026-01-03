@@ -32,6 +32,7 @@ var game_wun := false:
 		if game_wun:
 			game_is_wun.emit()
 
+
 func _ready() -> void:
 	new_game()
 
@@ -41,8 +42,8 @@ func new_game() -> void:
 	game_wun = false
 	gold = 1
 	tax = 1
-	pool = DiePoolBase.new([DieBase.new([1,2,2,2])])
-	shop = [DieBase.new([1,2,3,4]), DieBase.new([1,1,4,4])]
+	pool = DiePoolBase.new([DieBase.new([1,2,3,4])])
+	shop = [DieBase.new([1,2,3,4]), DieBase.new([1,2,3,4])]
 	gold_changed.emit(gold)
 	tax_changed.emit(tax)
 	shop_changed.emit(shop)

@@ -18,7 +18,7 @@ func _ready() -> void:
 	GameManager.dice_rolled.connect(show_result)
 
 
-func show_result(result: DiePoolBase.Result) -> void:
+func show_result(result: DiePoolBase.Result, paying_result: bool = false, paying_tax: bool = false) -> void:
 	self.visible = true
 	audio_player.pitch_scale = randf_range(0.7, 1.3)
 	audio_player.play()
@@ -28,4 +28,17 @@ func show_result(result: DiePoolBase.Result) -> void:
 		var label := DIE_LABEL.instantiate()
 		label.text = str(roll)
 		results_container.add_child(label)
-	result_value.text = "Result: %d" % result.result
+	result_value.text = "Result: %d \n"  % result.result
+	result_value.text += "Had gold: %d \n" % StateManager.gold
+	if paying_result:
+		result_value.text += "Paying roll: %d \n" % result.result
+	else:
+		result_value.text += "Earning from roll: %d \n" % result.result
+	if paying_tax:
+		result_value.text += "Paying tax: %d \n" % StateManager.tax
+	var paying: int = result.result if paying_result else -result.result
+	paying += StateManager.tax if paying_tax else 0
+	result_value.text += "New gold total: %d \n" % (StateManager.gold - paying)
+	
+	
+		

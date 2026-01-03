@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://boukr8tdxxyqo"]
+[gd_scene load_steps=18 format=3 uid="uid://boukr8tdxxyqo"]
 
 [ext_resource type="Script" uid="uid://ca45ellgk8sdi" path="res://02_scripts/gold_value_label.gd" id="1_w3rix"]
 [ext_resource type="Script" uid="uid://21si2x65wwwu" path="res://02_scripts/ui.gd" id="1_y1leu"]
@@ -15,12 +15,6 @@
 [ext_resource type="AudioStream" uid="uid://cedn5sg3bipko" path="res://04_assets/sound/game-start.mp3" id="11_qfwy8"]
 [ext_resource type="AudioStream" uid="uid://mo1ynnl6f7bq" path="res://04_assets/sound/winner-game.mp3" id="12_na3em"]
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_8b35j"]
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_w3rix"]
-top_radius = 0.3
-bottom_radius = 0.4
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8b35j"]
 bg_color = Color(0, 0, 0, 1)
 
@@ -36,23 +30,6 @@ bg_color = Color(0, 0, 0, 1)
 
 [node name="Playground" type="Node"]
 
-[node name="Node3D" type="Node3D" parent="."]
-
-[node name="Camera3D" type="Camera3D" parent="Node3D"]
-transform = Transform3D(1, 0, 0, 0, 0.8633339, 0.5046331, 0, -0.5046331, 0.8633339, -0.73885596, 1.7696028, 1.6987383)
-fov = 28.9
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D"]
-transform = Transform3D(4.665, 0, 0, 0, 4.665, 0, 0, 0, 4.665, 0, 0, 0)
-mesh = SubResource("PlaneMesh_8b35j")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D"]
-mesh = SubResource("CylinderMesh_w3rix")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Node3D"]
-transform = Transform3D(0.5619679, 0.725116, -0.39799348, 0, 0.48115712, 0.87663436, 0.82715905, -0.49264038, 0.27039486, 0.67286205, 4.180752, 4.9279923)
-shadow_enabled = true
-
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 script = ExtResource("1_y1leu")
 
@@ -61,7 +38,6 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = -318.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_w3rix")
@@ -305,38 +281,6 @@ text = "When purchasing you HAVE to pay a the value of a roll of that die"
 horizontal_alignment = 1
 vertical_alignment = 2
 
-[node name="Over3d" type="Control" parent="CanvasLayer"]
-layout_mode = 3
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -319.0
-offset_bottom = 272.0
-grow_horizontal = 0
-size_flags_horizontal = 4
-size_flags_vertical = 4
-mouse_filter = 2
-
-[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/Over3d"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -26.0
-offset_top = -20.0
-offset_right = 26.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Label" type="Label" parent="CanvasLayer/Over3d/CenterContainer"]
-layout_mode = 2
-text = "10 gold"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="Dialogs" type="Control" parent="CanvasLayer"]
 layout_mode = 3
 anchors_preset = 15
@@ -350,7 +294,6 @@ metadata/_edit_lock_ = true
 
 [node name="RollingDialog" type="Control" parent="CanvasLayer/Dialogs"]
 unique_name_in_owner = true
-visible = false
 custom_minimum_size = Vector2(600, 400)
 layout_mode = 1
 anchors_preset = 15

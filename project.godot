@@ -22,7 +22,7 @@ StateManager="*res://00_globals/global_state_manager.gd"
 
 [display]
 
-window/size/viewport_width=1280
+window/size/viewport_width=960
 window/size/viewport_height=720
 window/size/resizable=false
 window/stretch/mode="canvas_items"
