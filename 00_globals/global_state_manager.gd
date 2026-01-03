@@ -6,6 +6,7 @@ signal tax_changed(new_value: int)
 signal pool_changed(new_pool: DiePoolBase)
 signal shop_changed(new_shop: Array[DieBase])
 signal game_is_over
+signal game_is_wun
 
 var gold: int:
 	set(v):
@@ -13,7 +14,7 @@ var gold: int:
 		if v != gold:
 			gold = v
 			gold_changed.emit(gold)
-var tax: int = 0:
+var tax: int:
 	set(v):
 		if v != tax:
 			tax = v
@@ -25,7 +26,11 @@ var game_over := false:
 		game_over = v
 		if game_over:
 			game_is_over.emit()
-
+var game_wun := false:
+	set(v):
+		game_wun = v
+		if game_wun:
+			game_is_wun.emit()
 
 func _ready() -> void:
 	new_game()
@@ -33,8 +38,9 @@ func _ready() -> void:
 
 func new_game() -> void:
 	game_over = false
-	gold = 3
-	tax = 0
+	game_wun = false
+	gold = 1
+	tax = 1
 	pool = DiePoolBase.new([DieBase.new([1,2,2,2])])
 	shop = [DieBase.new([1,2,3,4]), DieBase.new([1,1,4,4])]
 	gold_changed.emit(gold)

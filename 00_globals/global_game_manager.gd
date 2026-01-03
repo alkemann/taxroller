@@ -5,13 +5,14 @@ signal die_in_shop_requested(index: int, control: Control)
 signal dice_rolled(result: DiePoolBase.Result)
 signal dice_results_shown
 
+const POINTS_TO_WIN := 100
+
 func _ready() -> void:
 	die_in_shop_requested.connect(_on_die_in_shop_requested)
+	StateManager.gold_changed.connect(_on_gold_changed)
 
 
 func roll_for_money() -> void:
-	if StateManager.game_over:
-		return
 	var result := StateManager.pool.roll()
 	dice_rolled.emit(result)
 	await dice_results_shown
@@ -30,8 +31,6 @@ func change_gold(amount: int) -> bool:
 	
 
 func roll_for_shop() -> void:
-	if StateManager.game_over:
-		return
 	change_gold(-StateManager.tax)
 	var new_dice: Array[DieBase] = []
 	for i in 4:
@@ -46,6 +45,11 @@ func roll_for_shop() -> void:
 
 func _on_die_in_shop_requested(index: int, _control: Control) -> void:
 	await attempt_to_buy(index)
+
+
+func _on_gold_changed(new_value: int) -> void:
+	if new_value > POINTS_TO_WIN:
+		StateManager.game_wun = true
 
 
 func attempt_to_buy(index) -> bool:

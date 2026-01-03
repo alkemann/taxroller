@@ -9,6 +9,7 @@ const DIE_LABEL = preload("uid://q05dulyt3fpk")
 @onready var die_pool: GridContainer = %DiePoolContainer
 @onready var shop_pool: HFlowContainer = %ShopPoolContainer
 @onready var game_over_dialog: Control = %GameOverDialog
+@onready var you_win_dialog: Control = %YouWinDialog
 
 
 func _ready() -> void:
@@ -19,6 +20,7 @@ func _ready() -> void:
 	_render_dice_in_shop(StateManager.shop)
 	StateManager.shop_changed.connect(_render_dice_in_shop)
 	StateManager.game_is_over.connect(func(): game_over_dialog.visible = true)
+	StateManager.game_is_wun.connect(func(): you_win_dialog.visible = true)
 	%GameStartDialog.visible = true
 
 
