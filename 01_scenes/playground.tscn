@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://boukr8tdxxyqo"]
+[gd_scene load_steps=15 format=3 uid="uid://boukr8tdxxyqo"]
 
 [ext_resource type="Script" uid="uid://ca45ellgk8sdi" path="res://02_scripts/gold_value_label.gd" id="1_w3rix"]
 [ext_resource type="Script" uid="uid://21si2x65wwwu" path="res://02_scripts/ui.gd" id="1_y1leu"]
@@ -8,6 +8,7 @@
 [ext_resource type="Theme" uid="uid://cqn2pv6oubdo3" path="res://04_assets/dialog_theme.tres" id="6_bhaq4"]
 [ext_resource type="Script" uid="uid://b2imkwmuky3wn" path="res://02_scripts/rolling_dialog.gd" id="7_t20xp"]
 [ext_resource type="Script" uid="uid://0usyfcdmbet7" path="res://02_scripts/game_over_dialog.gd" id="8_t20xp"]
+[ext_resource type="Script" uid="uid://coiqgsggifb7w" path="res://02_scripts/start_button.gd" id="9_u45t1"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_8b35j"]
 
@@ -26,7 +27,7 @@ MarginContainer/constants/margin_top = 16
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_8b35j")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u45t1"]
-bg_color = Color(0, 0, 0, 0.76862746)
+bg_color = Color(0, 0, 0, 1)
 
 [node name="Playground" type="Node"]
 
@@ -416,6 +417,7 @@ text = "OK"
 
 [node name="GameOverDialog" type="Control" parent="CanvasLayer/Dialogs"]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -499,3 +501,91 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Quit Game"
+
+[node name="GameStartDialog" type="Control" parent="CanvasLayer/Dialogs"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="Panel" parent="CanvasLayer/Dialogs/GameStartDialog"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_u45t1")
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Dialogs/GameStartDialog"]
+custom_minimum_size = Vector2(600, 400)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -82.0
+offset_top = -15.5
+offset_right = 82.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Dialogs/GameStartDialog/PanelContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Dialogs/GameStartDialog/PanelContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Dialogs/GameStartDialog/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="CanvasLayer/Dialogs/GameStartDialog/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="CanvasLayer/Dialogs/GameStartDialog/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Tax Roller"
+
+[node name="Control2" type="Control" parent="CanvasLayer/Dialogs/GameStartDialog/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HSeparator" type="HSeparator" parent="CanvasLayer/Dialogs/GameStartDialog/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label2" type="RichTextLabel" parent="CanvasLayer/Dialogs/GameStartDialog/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "[shake]Roll the dice, pay the price![/shake]
+
+How far can you get?
+1. Rolling to earn money or reset shop cost an increasing tax.
+2. Buying a die cost based on a single roll of that die.
+3. When you roll to earn money you add the result of all dies and pay the tax.
+4. If you can't afford to pay the tax or the cost of the die purchase, you are game over.
+
+Thanks for playing my game!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="CanvasLayer/Dialogs/GameStartDialog/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/Dialogs/GameStartDialog/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="StartButton" type="Button" parent="CanvasLayer/Dialogs/GameStartDialog/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Start Game"
+script = ExtResource("9_u45t1")
+
+[connection signal="pressed" from="CanvasLayer/Dialogs/GameStartDialog/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/StartButton" to="CanvasLayer/Dialogs/GameStartDialog/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/StartButton" method="_on_pressed"]

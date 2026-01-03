@@ -32,6 +32,7 @@ func _ready() -> void:
 
 
 func new_game() -> void:
+	game_over = false
 	gold = 3
 	tax = 0
 	pool = DiePoolBase.new([DieBase.new([1,2,2,2])])

@@ -1,14 +1,14 @@
 class_name UI
 extends CanvasLayer
 
+
+const DIE_LABEL = preload("uid://q05dulyt3fpk")
+
 @onready var roll_button: Button = %RollButton
 @onready var shop_button: Button = %ShopButton
 @onready var die_pool: GridContainer = %DiePoolContainer
 @onready var shop_pool: HFlowContainer = %ShopPoolContainer
 @onready var game_over_dialog: Control = %GameOverDialog
-
-
-const DIE_LABEL = preload("uid://q05dulyt3fpk")
 
 
 func _ready() -> void:
@@ -19,6 +19,7 @@ func _ready() -> void:
 	_render_dice_in_shop(StateManager.shop)
 	StateManager.shop_changed.connect(_render_dice_in_shop)
 	StateManager.game_is_over.connect(func(): game_over_dialog.visible = true)
+	%GameStartDialog.visible = true
 
 
 func _on_roll_button_pressed() -> void:
@@ -27,6 +28,7 @@ func _on_roll_button_pressed() -> void:
 
 func _on_shop_button_pressed() -> void:
 	GameManager.roll_for_shop()
+
 
 func _render_dice_in_grid(pool:  DiePoolBase) -> void:
 	for child in die_pool.get_children():
@@ -61,4 +63,3 @@ func _render_dice_in_shop(dice: Array[DieBase]) -> void:
 		panel.add_child(button)
 		shop_pool.add_child(panel)
 		button.pressed.connect(func(): GameManager.die_in_shop_requested.emit(ind, panel))
-	

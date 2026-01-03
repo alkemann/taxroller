@@ -35,7 +35,7 @@ func roll_for_shop() -> void:
 	change_gold(-StateManager.tax)
 	var new_dice: Array[DieBase] = []
 	for i in 4:
-		var nr_of_sides: int = [3, 4, 6, 8, 10, 12, 20, 100].pick_random()
+		var nr_of_sides: int = [3, 4, 6, 8, 10, 12].pick_random()
 		var sides: Array[int] = []
 		for s in nr_of_sides:
 			sides.append(s+1)
