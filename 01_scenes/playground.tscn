@@ -1,0 +1,315 @@
+[gd_scene load_steps=10 format=3 uid="uid://boukr8tdxxyqo"]
+
+[ext_resource type="Script" uid="uid://ca45ellgk8sdi" path="res://02_scripts/gold_value_label.gd" id="1_w3rix"]
+[ext_resource type="Script" uid="uid://21si2x65wwwu" path="res://02_scripts/ui.gd" id="1_y1leu"]
+[ext_resource type="Script" uid="uid://bu1yekpwrvuas" path="res://02_scripts/tax_value.gd" id="3_pxx6o"]
+[ext_resource type="Theme" uid="uid://dw1cqded3ois3" path="res://04_assets/dice_theme.tres" id="4_5j6i0"]
+[ext_resource type="PackedScene" uid="uid://q05dulyt3fpk" path="res://01_scenes/die_label.tscn" id="5_1i6ce"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_8b35j"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_w3rix"]
+top_radius = 0.3
+bottom_radius = 0.4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8b35j"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Theme" id="Theme_w3rix"]
+MarginContainer/constants/margin_bottom = 16
+MarginContainer/constants/margin_left = 16
+MarginContainer/constants/margin_right = 16
+MarginContainer/constants/margin_top = 16
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_8b35j")
+
+[node name="Playground" type="Node"]
+
+[node name="Node3D" type="Node3D" parent="."]
+
+[node name="Camera3D" type="Camera3D" parent="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 0.8633339, 0.5046331, 0, -0.5046331, 0.8633339, -0.73885596, 1.7696028, 1.6987383)
+fov = 28.9
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(4.665, 0, 0, 0, 4.665, 0, 0, 0, 4.665, 0, 0, 0)
+mesh = SubResource("PlaneMesh_8b35j")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D"]
+mesh = SubResource("CylinderMesh_w3rix")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Node3D"]
+transform = Transform3D(0.5619679, 0.725116, -0.39799348, 0, 0.48115712, 0.87663436, 0.82715905, -0.49264038, 0.27039486, 0.67286205, 4.180752, 4.9279923)
+shadow_enabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+script = ExtResource("1_y1leu")
+
+[node name="MainUI" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -318.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_w3rix")
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/MainUI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MainUI/PanelContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="HeaderContainer" type="MarginContainer" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/HeaderContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/HeaderContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"HeaderLarge"
+text = "Tax Roller"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/HeaderContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"HeaderSmall"
+text = "Can You Pay The Tax"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainContainer" type="MarginContainer" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Gold:"
+
+[node name="GoldValueLabel" type="Label" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "2"
+script = ExtResource("1_w3rix")
+
+[node name="Control" type="Control" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Tax on next roll:"
+
+[node name="TaxValue" type="Label" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "2"
+script = ExtResource("3_pxx6o")
+
+[node name="Control" type="Control" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="DiePoolContainer" type="GridContainer" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer2"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("4_5j6i0")
+columns = 6
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer2/DiePoolContainer"]
+layout_mode = 2
+theme_type_variation = &"DieGrid"
+columns = 3
+
+[node name="Label" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer2/DiePoolContainer/GridContainer" instance=ExtResource("5_1i6ce")]
+layout_mode = 2
+
+[node name="Label2" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer2/DiePoolContainer/GridContainer" instance=ExtResource("5_1i6ce")]
+layout_mode = 2
+text = "2"
+
+[node name="Label3" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer2/DiePoolContainer/GridContainer" instance=ExtResource("5_1i6ce")]
+layout_mode = 2
+text = "3"
+
+[node name="Label4" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer2/DiePoolContainer/GridContainer" instance=ExtResource("5_1i6ce")]
+layout_mode = 2
+text = "4"
+
+[node name="Label5" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer2/DiePoolContainer/GridContainer" instance=ExtResource("5_1i6ce")]
+layout_mode = 2
+text = "5"
+
+[node name="Label6" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer2/DiePoolContainer/GridContainer" instance=ExtResource("5_1i6ce")]
+layout_mode = 2
+text = "6"
+
+[node name="GridContainer2" type="GridContainer" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer2/DiePoolContainer"]
+layout_mode = 2
+theme_type_variation = &"DieGrid"
+columns = 3
+
+[node name="Label" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer2/DiePoolContainer/GridContainer2" instance=ExtResource("5_1i6ce")]
+layout_mode = 2
+
+[node name="Label2" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer2/DiePoolContainer/GridContainer2" instance=ExtResource("5_1i6ce")]
+layout_mode = 2
+text = "2"
+
+[node name="Label3" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer2/DiePoolContainer/GridContainer2" instance=ExtResource("5_1i6ce")]
+layout_mode = 2
+text = "3"
+
+[node name="Label4" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer2/DiePoolContainer/GridContainer2" instance=ExtResource("5_1i6ce")]
+layout_mode = 2
+text = "4"
+
+[node name="Label5" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer2/DiePoolContainer/GridContainer2" instance=ExtResource("5_1i6ce")]
+layout_mode = 2
+text = "5"
+
+[node name="Label6" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer2/DiePoolContainer/GridContainer2" instance=ExtResource("5_1i6ce")]
+layout_mode = 2
+text = "6"
+
+[node name="Control" type="Control" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+
+[node name="RollButton" type="Button" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer2"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+text = "Roll
+for
+gold"
+
+[node name="Control2" type="Control" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+
+[node name="Control2" type="Control" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 2
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="ShopPoolContainer" type="HFlowContainer" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer3"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("4_5j6i0")
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer3/ShopPoolContainer"]
+layout_mode = 2
+
+[node name="GridContainer2" type="GridContainer" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer3/ShopPoolContainer/PanelContainer"]
+layout_mode = 2
+theme_type_variation = &"DieGrid"
+columns = 3
+
+[node name="Label" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer3/ShopPoolContainer/PanelContainer/GridContainer2" instance=ExtResource("5_1i6ce")]
+layout_mode = 2
+
+[node name="Label2" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer3/ShopPoolContainer/PanelContainer/GridContainer2" instance=ExtResource("5_1i6ce")]
+layout_mode = 2
+text = "2"
+
+[node name="Label3" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer3/ShopPoolContainer/PanelContainer/GridContainer2" instance=ExtResource("5_1i6ce")]
+layout_mode = 2
+text = "3"
+
+[node name="Label4" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer3/ShopPoolContainer/PanelContainer/GridContainer2" instance=ExtResource("5_1i6ce")]
+layout_mode = 2
+text = "4"
+
+[node name="Label5" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer3/ShopPoolContainer/PanelContainer/GridContainer2" instance=ExtResource("5_1i6ce")]
+layout_mode = 2
+text = "5"
+
+[node name="Label6" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer3/ShopPoolContainer/PanelContainer/GridContainer2" instance=ExtResource("5_1i6ce")]
+layout_mode = 2
+text = "6"
+
+[node name="Button" type="Button" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer3/ShopPoolContainer/PanelContainer"]
+layout_mode = 2
+text = "Buy"
+
+[node name="Control" type="Control" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer3"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+
+[node name="ShopButton" type="Button" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer3"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+text = "Reroll
+shop"
+
+[node name="Control2" type="Control" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/MainContainer/VBoxContainer/HBoxContainer3"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+
+[node name="FooterContainer" type="MarginContainer" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/MainUI/PanelContainer/MarginContainer/VBoxContainer/FooterContainer"]
+layout_mode = 2
+text = "Some footer"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Over3d" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -319.0
+offset_bottom = 272.0
+grow_horizontal = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/Over3d"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -26.0
+offset_top = -20.0
+offset_right = 26.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Over3d/CenterContainer"]
+layout_mode = 2
+text = "10 gold"
+horizontal_alignment = 1
+vertical_alignment = 1

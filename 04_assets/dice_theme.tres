@@ -1,0 +1,35 @@
+[gd_resource type="Theme" load_steps=3 format=3 uid="uid://dw1cqded3ois3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ve55m"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.79199904, 0.79199916, 0.7919989, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.39563888, 0.36449537, 0.14032611, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qdne1"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.32915837, 0.3291584, 0.3291583, 1)
+
+[resource]
+DieGrid/base_type = &"GridContainer"
+DieGrid/constants/h_separation = 0
+DieGrid/constants/v_separation = 0
+GridContainer/constants/h_separation = 6
+GridContainer/constants/v_separation = 6
+Label/colors/font_color = Color(0.09855422, 0.098501496, 0, 1)
+Label/font_sizes/font_size = 20
+Label/styles/normal = SubResource("StyleBoxFlat_ve55m")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_qdne1")
