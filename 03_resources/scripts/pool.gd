@@ -4,8 +4,14 @@ extends Resource
 
 signal rolled(result: Result)
 
-@export var dice: Array[DieBase] = []
+@export var dice: Array[DieBase]
 
+
+func _init(_dice: Array[DieBase]) -> void:
+	dice = _dice
+
+func add(die: DieBase) -> void:
+	dice.append(die)
 
 func roll() -> Result:
 	var rolls: Array[int] = []

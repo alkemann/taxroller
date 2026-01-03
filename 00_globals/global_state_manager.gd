@@ -3,7 +3,7 @@ extends Node
 
 signal gold_changed(new_value: int)
 signal tax_changed(new_value: int)
-signal pool_changed(new_pool: Array[DieBase])
+signal pool_changed(new_pool: DiePoolBase)
 signal shop_changed(new_shop: Array[DieBase])
 
 var gold: int = 2:
@@ -17,8 +17,14 @@ var tax: int = 2:
 		if v != tax:
 			tax = v
 			tax_changed.emit(tax)
-var pool: Array[DieBase] = [DieBase.new([1,2,2,2])]
+var pool: DiePoolBase = DiePoolBase.new([DieBase.new([1,2,2,2])])
 var shop: Array[DieBase] = [DieBase.new([1,2,3,4]), DieBase.new([1,1,4,4])]
+var game_over := false
+
+
+func reset_shop(new_dice: Array[DieBase]) -> void:
+	shop = new_dice
+	shop_changed.emit(shop)
 
 
 func remove_from_shop(index: int) -> DieBase:
@@ -29,6 +35,7 @@ func remove_from_shop(index: int) -> DieBase:
 		return die
 	return null
 
+
 func add_to_pool(die: DieBase) -> void:
-	pool.append(die)
+	pool.add(die)
 	pool_changed.emit(pool)

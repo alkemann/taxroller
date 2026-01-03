@@ -25,10 +25,10 @@ func _on_roll_button_pressed() -> void:
 func _on_shop_button_pressed() -> void:
 	GameManager.roll_for_shop()
 
-func _render_dice_in_grid(dice: Array[DieBase]) -> void:
+func _render_dice_in_grid(pool:  DiePoolBase) -> void:
 	for child in die_pool.get_children():
 		child.queue_free()
-	for die:DieBase in dice:
+	for die:DieBase in pool.dice:
 		var die_grid := GridContainer.new()
 		die_grid.theme_type_variation = "DieGrid"
 		die_grid.columns = 4 if die.sides.size() > 6 else 2
