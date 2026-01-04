@@ -476,6 +476,7 @@ text = "Try again!"
 
 [node name="QuitButton" type="Button" parent="CanvasLayer/Dialogs/GameOverDialog/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2"]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Quit Game"
@@ -564,6 +565,7 @@ size_flags_horizontal = 3
 text = "Play again!"
 
 [node name="QuitButton" type="Button" parent="CanvasLayer/Dialogs/YouWinDialog/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2"]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Quit Game"
